@@ -31,15 +31,17 @@ a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px
 .camera-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .camera{border:1px solid var(--line);padding:27px;background:var(--panel);min-height:150px}.camera h3{font-size:24px;font-weight:500;letter-spacing:.04em;margin:0 0 14px}.camera p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
 .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.price{border:1px solid var(--line);background:var(--panel);padding:30px 22px;display:flex;flex-direction:column;text-align:center}.price.featured{border-color:#aeb1ae}.price h3{min-height:38px}.price .amount{font-size:46px}.price p{min-height:76px}.price .btn{min-width:0;width:100%;padding:0 12px;font-size:9px}.price .fine{min-height:30px}
-.price h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}.amount{font-size:54px;letter-spacing:-.05em;margin:18px 0 8px}\n.practice-grid{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
-.practice-video{width:100%;max-width:900px;min-width:0;border:1px solid var(--line);background:#050505;padding:10px}
+.price h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}.amount{font-size:54px;letter-spacing:-.05em;margin:18px 0 8px}\n.practice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.practice-item{grid-column:span 1;display:flex;flex-direction:column;min-width:0}
+.practice-video{min-width:0;border:1px solid var(--line);border-bottom:0;background:var(--panel);padding:9px}
 .practice-video iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0}
-.practice-product{width:100%;max-width:900px;height:auto;justify-content:center;padding:30px 28px}
-.practice-product .amount{font-size:58px;margin:18px 0 10px}
-.practice-product p{line-height:1.75}
-.practice-product .btn{display:flex;width:100%;min-width:0;margin:20px 0 0}
-.practice-label{display:flex;justify-content:space-between;gap:12px;padding:4px 2px 12px;color:var(--muted);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
-@media(max-width:760px){.practice-product{padding:26px 20px}.practice-product .amount{font-size:48px;margin:12px 0}.practice-label{font-size:8px}}
+.practice-product{width:100%;height:100%;justify-content:flex-start;padding:24px 18px}
+.practice-product .amount{font-size:46px;margin:12px 0 8px}
+.practice-product p{line-height:1.65;font-size:12px}
+.practice-product .btn{display:flex;width:100%;min-width:0;margin:16px 0 0;padding:0 10px;font-size:9px}
+.practice-label{display:flex;justify-content:space-between;gap:6px;padding:2px 1px 9px;color:var(--muted);font-size:7px;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:980px){.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.practice-grid{grid-template-columns:1fr}.practice-item{max-width:360px}.practice-product{padding:24px 20px}.practice-product .amount{font-size:48px;margin:12px 0}.practice-label{font-size:8px}}
 .price p{color:var(--muted);font-size:13px}.price .btn{margin:22px auto 0;min-width:240px}
 .fine{color:#777d7c;font-size:10px;margin-top:18px;text-align:center}.footer{border-top:1px solid var(--line);padding:32px 0 45px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 @media(max-width:980px){.pricing{grid-template-columns:repeat(2,1fr)}}
@@ -152,23 +154,25 @@ a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px
         <p class="section-intro">Original camera footage for colorists, cinematographers and DaVinci Resolve users to practice and develop their grading skills.</p>
       </div>
       <div class="practice-grid">
-        <div class="practice-video">
-          <div class="practice-label"><span>CLIP 01 / VIDEO PREVIEW</span><span>REC.709</span></div>
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/46PVQfP6htU"
-            title="CLIP 01 — Nikon Z6 III | Practice Footage for Color Grading"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <article class="price practice-product">
-          <h3>CLIP 01 — NIKON Z6 III</h3>
-          <div class="amount">€10</div>
-          <p>Original Nikon RAW (.NEV) footage. 3984 × 2240, 25 fps, 12-bit. Duration: 20 seconds and 7 frames. Approx. 2 GB. Compatible with DaVinci Resolve.</p>
-          <a class="btn" href="https://payhip.com/b/dMz2H" target="_blank" rel="noopener">Get practice footage</a>
-          <p class="fine">Single clip · Original RAW file</p>
+        <article class="practice-item">
+          <div class="practice-video">
+            <div class="practice-label"><span>CLIP 01 / PREVIEW</span><span>REC.709</span></div>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/46PVQfP6htU"
+              title="CLIP 01 — Nikon Z6 III | Practice Footage for Color Grading"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="price practice-product">
+            <h3>CLIP 01 — NIKON Z6 III</h3>
+            <div class="amount">€10</div>
+            <p>Original Nikon RAW (.NEV) footage. 3984 × 2240, 25 fps, 12-bit. Duration: 20 seconds and 7 frames. Approx. 2 GB. Compatible with DaVinci Resolve.</p>
+            <a class="btn" href="https://payhip.com/b/dMz2H" target="_blank" rel="noopener">Get practice footage</a>
+            <p class="fine">Single clip · Original RAW file</p>
+          </div>
         </article>
       </div>
     </div>
