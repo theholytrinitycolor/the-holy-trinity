@@ -30,7 +30,19 @@ a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px
 .frame figcaption{position:absolute;left:12px;top:12px;background:#090a0bdc;border:1px solid #ffffff40;padding:5px 9px;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
 .camera-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .camera{border:1px solid var(--line);padding:27px;background:var(--panel);min-height:150px}.camera h3{font-size:24px;font-weight:500;letter-spacing:.04em;margin:0 0 14px}.camera p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
-.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.price{border:1px solid var(--line);background:var(--panel);padding:30px 22px;display:flex;flex-direction:column;text-align:center}.price.featured{border-color:#aeb1ae}.price h3{min-height:38px}.price .amount{font-size:46px}.price p{min-height:76px}.price .btn{min-width:0;width:100%;padding:0 12px;font-size:9px}.price .fine{min-height:30px}
+.pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.price{border:1px solid var(--line);background:var(--panel);padding:30px 22px;display:flex;flex-direction:column;text-align:center}.price.featured{border-color:#aeb1ae}.price h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}.amount{font-size:54px;letter-spacing:-.05em;margin:18px 0 8px}
+.practice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.practice-item{grid-column:span 1;display:flex;flex-direction:column;min-width:0}
+.practice-video{min-width:0;border:1px solid var(--line);border-bottom:0;background:var(--panel);padding:9px}
+.practice-video iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0}
+.practice-product{width:100%;height:100%;justify-content:flex-start;padding:24px 18px}
+.practice-product .amount{font-size:46px;margin:12px 0 8px}
+.practice-product p{line-height:1.65;font-size:12px}
+.practice-product .btn{display:flex;width:100%;min-width:0;margin:16px 0 0;padding:0 10px;font-size:9px}
+.practice-label{display:flex;justify-content:space-between;gap:6px;padding:2px 1px 9px;color:var(--muted);font-size:7px;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:980px){.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.practice-grid{grid-template-columns:1fr}.practice-item{max-width:360px}.practice-product{padding:24px 20px}.practice-product .amount{font-size:48px;margin:12px 0}.practice-label{font-size:8px}}
+.price p{min-height:76px}.price .btn{min-width:0;width:100%;padding:0 12px;font-size:9px}.price .fine{min-height:30px}
 .price h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}.amount{font-size:54px;letter-spacing:-.05em;margin:18px 0 8px}\n.practice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
 .practice-item{grid-column:span 1;display:flex;flex-direction:column;min-width:0}
 .practice-video{min-width:0;border:1px solid var(--line);border-bottom:0;background:var(--panel);padding:9px}
@@ -171,6 +183,29 @@ a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px
             <div class="amount">€10</div>
             <p>Original Nikon RAW (.NEV) footage. 3984 × 2240, 25 fps, 12-bit. Duration: 20 seconds and 7 frames. Approx. 2 GB. Compatible with DaVinci Resolve.</p>
             <a class="btn" href="https://payhip.com/b/dMz2H" target="_blank" rel="noopener">Get practice footage</a>
+            <p class="fine">Single clip · Original RAW file</p>
+          </div>
+        </article>
+        <article class="practice-item">
+          <div class="practice-video">
+            <div class="practice-label"><span>CLIP 02 / PREVIEW</span><span>REC.709</span></div>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/evcnWsRGkFY"
+              title="CLIP 02 — Nikon Z6 III | Practice Footage for Color Grading"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="price practice-product">
+            <h3>CLIP 02 — NIKON Z6 III</h3>
+            <div class="amount">€10</div>
+            <p>Original camera footage for professional color grading practice. Designed for colorists, cinematographers and DaVinci Resolve users who want to practice and develop their grading skills using real camera footage.</p>
+            <p><strong>Technical Specifications</strong><br>Camera: Nikon Z6 III<br>Recording Format: Nikon RAW (.NEV)<br>Resolution: 6048 × 3402<br>Frame Rate: 25 fps<br>Duration: 14 seconds and 10 frames<br>Bit Depth: 12-bit<br>Audio: Linear PCM, 48 kHz, 24-bit, 2 channels<br>Scan: Progressive</p>
+            <p>Original RAW file included.</p>
+            <p>Compatible with DaVinci Resolve.</p>
+            <a class="btn" href="https://payhip.com/b/zWY9K" target="_blank" rel="noopener">Get practice footage</a>
             <p class="fine">Single clip · Original RAW file</p>
           </div>
         </article>
