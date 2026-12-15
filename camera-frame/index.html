@@ -64,7 +64,7 @@ const codecLeft=metric('CODEC',$('codec').value,w*.16,by,w*.22,24,36);
 metric('FORMAT',$('format').value,w*.39,by,w*.20,24,36);
 const camLeft=metric('CAM',$('cam').value,w*.60,by,w*.17,24,36);
 metric('FPS',$('fps').value,codecLeft,ty,w*.19,25,39,true);
-metric('ISO',$('iso').value,camLeft,ty,w*.19,25,39,true);
+metric('ISO',$('iso').value,w*.39,ty,w*.19,25,39,true);
 metric('SHUTTER',$('shutter').value,w*.65,ty,w*.21);
 metric('WB',$('wb').value||'5600K',w*.82,ty,w*.18);
 const recText=$('recLabel').value; t(recText,w*.84,by,24,lab,'400','center');
