@@ -50,21 +50,22 @@ if(withStill&&still){g.save();g.beginPath();g.rect(side,fy,fw,fh);g.clip();const
 g.strokeStyle=$('frameColor').value;g.lineWidth=+$('thickness').value*sx;g.strokeRect(side,fy,fw,fh);
 function t(str,x,y,size,color,weight='400',align='left'){g.font=weight+' '+(size*sc)+'px '+$('font').value;g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(str,x,y)}
 const lab=$('labelColor').value,txt=$('textColor').value,ty=top*.53,face=$('font').value;
-function metric(label,value,cx,y,maxWidth,labelSize=25,valueSize=39){
+function metric(label,value,cx,y,maxWidth,labelSize=25,valueSize=39,leftAlign=false){
  const gap=18*sx,ls=labelSize*sc,vs=valueSize*sc;
  g.font='400 '+ls+'px '+face;const lw=g.measureText(label).width;
  g.font=$('weight').value+' '+vs+'px '+face;const vw=g.measureText(value).width;
- const fit=Math.min(1,maxWidth/(lw+gap+vw)),total=(lw+gap+vw)*fit,left=cx-total/2;
+ const fit=Math.min(1,maxWidth/(lw+gap+vw)),total=(lw+gap+vw)*fit,left=leftAlign?cx:cx-total/2;
  t(label,left,y,labelSize*fit/sc,lab,'400');
  t(value,left+(lw+gap)*fit,y,valueSize*fit/sc,txt,$('weight').value);
+ return left;
 }
-metric('FPS',$('fps').value,w*.27,ty,w*.19);
-metric('ISO',$('iso').value,w*.50,ty,w*.19);
+const by=h-bottom*.48;
+const codecLeft=metric('CODEC',$('codec').value,w*.27,by,w*.43,24,36);
+const camLeft=metric('CAM',$('cam').value,w*.50,by,w*.27,24,36);
+metric('FPS',$('fps').value,codecLeft,ty,w*.19,25,39,true);
+metric('ISO',$('iso').value,camLeft,ty,w*.19,25,39,true);
 metric('SHUTTER',$('shutter').value,w*.73,ty,w*.23);
 metric('WB',$('wb').value||'5600K',w*.92,ty,w*.15);
-const by=h-bottom*.48;
-metric('CODEC',$('codec').value,w*.27,by,w*.43,24,36);
-metric('CAM',$('cam').value,w*.50,by,w*.27,24,36);
 const recText=$('recLabel').value; t(recText,w*.84,by,24,lab,'400','center');
 if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(w*.91,by,+$('recSize').value*sx,0,Math.PI*2);g.fill()}
 }
