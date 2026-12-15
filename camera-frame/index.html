@@ -28,6 +28,7 @@
 <div><label>Bottom band</label><div class="range"><input id="bottom" type="range" min="6" max="20" value="11"><output id="bottomOut">11%</output></div></div>
 <div><label>Side margin</label><div class="range"><input id="side" type="range" min="0" max="25" step=".1" value="7.3"><output id="sideOut">7.3%</output></div></div>
 <div><label>Image window height</label><div class="range"><input id="height" type="range" min="55" max="78" step=".5" value="68.5"><output id="heightOut">68.5%</output></div></div>
+<div><label>Frame aspect ratio</label><select id="aspectRatio"><option value="custom">CUSTOM</option><option value="1.7777778">16:9</option><option value="1.85">1.85:1</option><option value="2">2.00:1</option><option value="2.2">2.20:1</option><option value="2.35">2.35:1</option><option value="2.39">2.39:1</option><option value="2.4">2.40:1</option><option value="1.5">3:2</option><option value="1.3333333">4:3</option><option value="1">1:1</option><option value="0.5625">9:16</option></select></div>
 </div></div>
 <div class="group"><h2>PREVIEW FOOTAGE</h2><input class="file" id="photo" type="file" accept="image/*"><p class="hint">Load a still image to preview the frame over it. The exported PNG keeps the centre transparent.</p></div>
 <div><h2>EXPORT</h2><label>Resolution</label><select id="resolution"><option value="3840x2160">4K UHD · 3840 × 2160</option><option value="4096x2160">4K DCI · 4096 × 2160</option><option value="6144x3456" selected>6K · 6144 × 3456</option><option value="7680x4320">8K UHD · 7680 × 4320</option></select>
@@ -37,9 +38,9 @@
 </main>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), ids=['fps','shutter','iso','wb','codec','format','cam','rec','recLabel','centerMark','font','weight','textColor','labelColor','frameColor','recColor','recSize','scale','thickness','top','bottom','side','height'];
+const $=id=>document.getElementById(id), ids=['fps','shutter','iso','wb','codec','format','cam','rec','recLabel','centerMark','aspectRatio','font','weight','textColor','labelColor','frameColor','recColor','recSize','scale','thickness','top','bottom','side','height'];
 const preview=$('preview');let still=null,exportUrl=null;
-function draw(c,w,h,withStill){c.width=w;c.height=h;const g=c.getContext('2d');const sx=w/1600,sy=h/900;const top=h*+$('top').value/100,bottom=h*+$('bottom').value/100,side=w*+$('side').value/100,fh=h*+$('height').value/100,fy=top+(h-top-bottom-fh)/2,fw=w-2*side,sc=sx*+$('scale').value;
+function draw(c,w,h,withStill){c.width=w;c.height=h;const g=c.getContext('2d');const sx=w/1600,sy=h/900;const top=h*+$('top').value/100,bottom=h*+$('bottom').value/100,sideMax=w*+$('side').value/100,availableH=h-top-bottom,ratio=$('aspectRatio').value,customH=h*+$('height').value/100,fwMax=w-2*sideMax;let fw=fwMax,fh=customH,side=sideMax;if(ratio!=='custom'){const r=+ratio;fh=Math.min(customH,availableH,fwMax/r);fw=fh*r;side=(w-fw)/2}const fy=top+(availableH-fh)/2,sc=sx*+$('scale').value;
 g.clearRect(0,0,w,h);g.fillStyle='#000';g.fillRect(0,0,w,fy);g.fillRect(0,fy+fh,w,h-fy-fh);
 if(withStill&&still){g.save();g.beginPath();g.rect(side,fy,fw,fh);g.clip();const ar=still.width/still.height,tar=fw/fh;let dw,dh,dx,dy;if(ar>tar){dh=fh;dw=dh*ar;dx=side+(fw-dw)/2;dy=fy}else{dw=fw;dh=dw/ar;dx=side;dy=fy+(fh-dh)/2}g.drawImage(still,dx,dy,dw,dh);g.restore()}
 g.strokeStyle=$('frameColor').value;g.lineWidth=+$('thickness').value*sx;g.strokeRect(side,fy,fw,fh);
