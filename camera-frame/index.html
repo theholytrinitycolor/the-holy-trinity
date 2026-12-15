@@ -13,6 +13,13 @@
 <div><label>CODEC</label><input id="codec" value="Log3G10"></div><div><label>FORMAT</label><input id="format" value="R3D"></div><div><label>CAM</label><input id="cam" value="RED"></div>
 <div><label>REC</label><select id="rec"><option value="on">ON</option><option value="off">OFF</option></select></div><div><label>REC LABEL</label><input id="recLabel" value="REC"></div>
 </div></div>
+<div class="group"><h2>PRESETS</h2>
+<div><label>CAMERA PRESET</label><select id="cameraPreset"><option value="">SELECT CAMERA</option><option value="red">RED</option><option value="arri">ARRI ALEXA 35</option><option value="venice">SONY VENICE 2</option><option value="nikon">NIKON ZR</option></select></div>
+<div style="margin-top:10px"><label>SAVED CUSTOM PRESETS</label><select id="savedPresets"><option value="">SELECT SAVED PRESET</option></select></div>
+<div class="actions" style="margin-top:10px"><button id="loadPreset">LOAD</button><button id="savePreset">SAVE CURRENT</button><button id="deletePreset">DELETE</button></div>
+<p class="hint">Camera presets set the camera, codec and recording format. Custom presets save all current camera, style and layout settings in this browser.</p>
+<div class="status" id="presetStatus" aria-live="polite"></div>
+</div>
 <div class="group"><h2>STYLE</h2><div class="grid">
 <div><label>FONT</label><select id="font"><option value="Inter, Arial, sans-serif" selected>Inter</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Courier New, monospace">Courier New</option></select></div>
 <div><label>VALUE WEIGHT</label><select id="weight"><option value="400">Regular</option><option value="500" selected>Medium</option><option value="600">Semibold</option><option value="700">Bold</option></select></div>
@@ -76,6 +83,23 @@ ids.forEach(id=>$(id).addEventListener('input',refresh));$('resolution').addEven
 $('photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{still=im;refresh();URL.revokeObjectURL(u)};im.onerror=()=>{$('status').textContent='Could not load this image.';URL.revokeObjectURL(u)};im.src=u});
 $('export').addEventListener('click',()=>{const [w,h]=$('resolution').value.split('x').map(Number);$('status').textContent='Generating '+w+' × '+h+' PNG…';setTimeout(()=>{try{const c=document.createElement('canvas');draw(c,w,h,false);c.toBlob(blob=>{if(!blob){$('status').textContent='Export failed. Try 4K.';return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);$('result').src=exportUrl;$('result').style.display='block';$('download').href=exportUrl;$('download').download='HOLY_CAMERA_FRAME_'+w+'x'+h+'.png';$('download').style.display='inline-block';$('saveHint').style.display='block';$('status').textContent='PNG ready · '+w+' × '+h+' · '+(blob.size/1048576).toFixed(1)+' MB';},'image/png')}catch(err){$('status').textContent='Export error: '+err.message+'. Try 4K.'}},50)});
 $('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'800',iris:'T4.0',wb:'5600K',codec:'Log3G10',format:'R3D',cam:'RED',rec:'on',recLabel:'REC',centerMark:'off',aspectRatio:'custom',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'15',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
+const cameraProfiles={
+red:{cam:'RED',codec:'Log3G10',format:'R3D'},
+arri:{cam:'ARRI ALEXA 35',codec:'LogC4',format:'ARRIRAW'},
+venice:{cam:'SONY VENICE 2',codec:'S-Log3',format:'X-OCN'},
+nikon:{cam:'NIKON ZR',codec:'N-RAW',format:'N-RAW'}
+};
+const presetStorageKey='holyCameraFramePresetsV1';
+function collectSettings(){const data={};ids.forEach(id=>{const el=$(id);if(el)data[id]=el.value});data.resolution=$('resolution').value;return data}
+function applySettings(data){Object.entries(data||{}).forEach(([id,value])=>{const el=$(id);if(el&&value!==undefined)el.value=value});if(data&&data.resolution)$('resolution').value=data.resolution;refresh()}
+function readPresets(){try{return JSON.parse(localStorage.getItem(presetStorageKey)||'{}')}catch(e){return {}}}
+function writePresets(data){try{localStorage.setItem(presetStorageKey,JSON.stringify(data));return true}catch(e){$('presetStatus').textContent='Could not save presets in this browser.';return false}}
+function refreshPresetList(selected='') {const select=$('savedPresets'),data=readPresets();select.innerHTML='<option value="">SELECT SAVED PRESET</option>';Object.keys(data).sort((a,b)=>a.localeCompare(b)).forEach(name=>{const opt=document.createElement('option');opt.value=name;opt.textContent=name;select.appendChild(opt)});if(selected&&data[selected])select.value=selected}
+$('cameraPreset').addEventListener('change',()=>{const p=cameraProfiles[$('cameraPreset').value];if(!p)return;Object.entries(p).forEach(([id,value])=>$(id).value=value);refresh();$('presetStatus').textContent='Camera preset applied.'});
+$('savePreset').addEventListener('click',()=>{const name=prompt('Name this preset');if(!name||!name.trim())return;const clean=name.trim().slice(0,40),data=readPresets();data[clean]=collectSettings();if(writePresets(data)){refreshPresetList(clean);$('presetStatus').textContent='Preset saved: '+clean}});
+$('loadPreset').addEventListener('click',()=>{const name=$('savedPresets').value,data=readPresets();if(!name||!data[name]){$('presetStatus').textContent='Select a saved preset first.';return}applySettings(data[name]);$('presetStatus').textContent='Preset loaded: '+name});
+$('deletePreset').addEventListener('click',()=>{const name=$('savedPresets').value,data=readPresets();if(!name||!data[name]){$('presetStatus').textContent='Select a saved preset first.';return}if(!confirm('Delete preset "'+name+'"?'))return;delete data[name];if(writePresets(data)){refreshPresetList();$('presetStatus').textContent='Preset deleted.'}});
+refreshPresetList();
 refresh();
 })();
 </script></body></html>
