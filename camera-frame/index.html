@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101114"><title>HOLY CAMERA FRAME</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101114;color:#f4f4f4;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header{padding:18px 16px;border-bottom:1px solid #30333b;letter-spacing:.16em;font-weight:700}header small{display:block;color:#a6a6a6;font-size:10px;letter-spacing:.12em;margin-top:3px}main{max-width:1180px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:14px}.panel{background:#191b20;border:1px solid #30333b;border-radius:10px;padding:14px;min-width:0}h2{font-size:11px;letter-spacing:.15em;color:#c5c8cf;margin:0 0 12px}.group{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #30333b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:11px;color:#a6a6a6;margin:0 0 5px}input,select,button{font:inherit}input[type=text],select{width:100%;padding:10px;background:#101216;border:1px solid #41454f;border-radius:6px;color:#fff;min-width:0}input[type=color]{width:100%;height:38px;background:#101216;border:1px solid #41454f;border-radius:6px}input[type=range]{width:100%;accent-color:#eee}.range{display:flex;gap:8px;align-items:center}.range output{font-size:11px;color:#aaa;min-width:44px;text-align:right}.actions{display:flex;flex-wrap:wrap;gap:8px}button{border:1px solid #555b66;border-radius:7px;background:#292d35;color:#fff;padding:11px 13px;cursor:pointer}button.primary{background:#f1f1f1;color:#101114;border-color:#f1f1f1;font-weight:700}.hint,.status{font-size:12px;color:#a6a6a6}.status{margin-top:10px;min-height:18px}.stage{display:flex;flex-direction:column;gap:10px}.stageHead{display:flex;justify-content:space-between;gap:8px;align-items:center}.stageHead h2{margin:0}.stage canvas{display:block;width:100%;height:auto;background:#080808;border:1px solid #383b43;border-radius:7px}.exportImg{display:none;width:100%;height:auto;margin-top:10px;border:1px solid #454a55;border-radius:6px;background:#000}.download{display:none;color:#fff;margin-top:10px}.file{width:100%;font-size:12px;color:#bbb}.note{font-size:12px;color:#a6a6a6}
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#f4f4f4;font:15px/1.45 "Helvetica Neue",Arial,sans-serif}header{padding:18px 16px;border-bottom:1px solid #30333b;letter-spacing:.16em;font-weight:700}header small{display:block;color:#a6a6a6;font-size:10px;letter-spacing:.12em;margin-top:3px}main{max-width:1180px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:14px}.panel{background:#191b20;border:1px solid #30333b;border-radius:10px;padding:14px;min-width:0}h2{font-size:11px;letter-spacing:.15em;color:#c5c8cf;margin:0 0 12px}.group{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #30333b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:11px;color:#a6a6a6;margin:0 0 5px}input,select,button{font:inherit}input[type=text],select{width:100%;padding:10px;background:#101216;border:1px solid #41454f;border-radius:6px;color:#fff;min-width:0}input[type=color]{width:100%;height:38px;background:#101216;border:1px solid #41454f;border-radius:6px}input[type=range]{width:100%;accent-color:#eee}.range{display:flex;gap:8px;align-items:center}.range output{font-size:11px;color:#aaa;min-width:44px;text-align:right}.actions{display:flex;flex-wrap:wrap;gap:8px}button{border:1px solid #555b66;border-radius:7px;background:#292d35;color:#fff;padding:11px 13px;cursor:pointer}button.primary{background:#f1f1f1;color:#101114;border-color:#f1f1f1;font-weight:700}.hint,.status{font-size:12px;color:#a6a6a6}.status{margin-top:10px;min-height:18px}.stage{display:flex;flex-direction:column;gap:10px}.stageHead{display:flex;justify-content:space-between;gap:8px;align-items:center}.stageHead h2{margin:0}.stage canvas{display:block;width:100%;height:auto;background:#080808;border:1px solid #383b43;border-radius:7px}.exportImg{display:none;width:100%;height:auto;margin-top:10px;border:1px solid #454a55;border-radius:6px;background:#000}.download{display:none;color:#fff;margin-top:10px}.file{width:100%;font-size:12px;color:#bbb}.note{font-size:12px;color:#a6a6a6}
 @media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.stage{order:-1}.panel{padding:12px}.stage canvas{max-height:none}.stageHead{align-items:flex-start;flex-direction:column}}
 </style></head><body>
 <header>HOLY CAMERA FRAME<small>CINEMATIC METADATA OVERLAY GENERATOR</small></header>
@@ -9,13 +9,13 @@
 <section class="panel">
 <div class="group"><h2>CAMERA INFORMATION</h2><div class="grid">
 <div><label>FPS</label><input id="fps" value="24"></div><div><label>SHUTTER</label><input id="shutter" value="180°"></div>
-<div><label>ISO</label><input id="iso" value="1000"></div><div><label>WHITE BALANCE</label><input id="wb" placeholder="Optional · e.g. 5600K"></div>
+<div><label>ISO</label><input id="iso" value="1000"></div><div><label>WHITE BALANCE</label><input id="wb" value="5600K"></div>
 <div><label>CODEC</label><input id="codec" value="BRAW Gen5"></div><div><label>CAM</label><input id="cam" value="SHX1"></div>
 <div><label>REC</label><select id="rec"><option value="on">ON</option><option value="off">OFF</option></select></div><div><label>REC LABEL</label><input id="recLabel" value="REC"></div>
 </div></div>
 <div class="group"><h2>STYLE</h2><div class="grid">
-<div><label>FONT</label><select id="font"><option value="Arial, sans-serif">Arial</option><option value="Inter, Arial, sans-serif">Inter</option><option value="Georgia, serif">Georgia</option><option value="Courier New, monospace">Courier New</option></select></div>
-<div><label>VALUE WEIGHT</label><select id="weight"><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700">Bold</option></select></div>
+<div><label>FONT</label><select id="font"><option value="Inter, Arial, sans-serif" selected>Inter</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Courier New, monospace">Courier New</option></select></div>
+<div><label>VALUE WEIGHT</label><select id="weight"><option value="400">Regular</option><option value="500" selected>Medium</option><option value="600">Semibold</option><option value="700">Bold</option></select></div>
 <div><label>TEXT</label><input id="textColor" type="color" value="#f4f4f4"></div><div><label>LABELS</label><input id="labelColor" type="color" value="#a6a6a6"></div>
 <div><label>FRAME</label><input id="frameColor" type="color" value="#f4f4f4"></div><div><label>REC DOT</label><input id="recColor" type="color" value="#ff2020"></div>
 </div>
@@ -48,14 +48,24 @@ g.clearRect(0,0,w,h);g.fillStyle='#000';g.fillRect(0,0,w,fy);g.fillRect(0,fy+fh,
 if(withStill&&still){g.save();g.beginPath();g.rect(side,fy,fw,fh);g.clip();const ar=still.width/still.height,tar=fw/fh;let dw,dh,dx,dy;if(ar>tar){dh=fh;dw=dh*ar;dx=side+(fw-dw)/2;dy=fy}else{dw=fw;dh=dw/ar;dx=side;dy=fy+(fh-dh)/2}g.drawImage(still,dx,dy,dw,dh);g.restore()}
 g.strokeStyle=$('frameColor').value;g.lineWidth=+$('thickness').value*sx;g.strokeRect(side,fy,fw,fh);
 function t(str,x,y,size,color,weight='400',align='left'){g.font=weight+' '+(size*sc)+'px '+$('font').value;g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(str,x,y)}
-const lab=$('labelColor').value,txt=$('textColor').value,ty=top*.53;
-t('FPS',w*.135,ty,30,lab,'400');t($('fps').value,w*.195,ty,43,txt);
-t('SHUTTER',w*.37,ty,30,lab,'400');t($('shutter').value,w*.485,ty,43,txt);
-t('ISO',w*.765,ty,30,lab,'400');t($('iso').value,w*.825,ty,43,txt);
-if($('wb').value.trim())t('WB '+$('wb').value,w*.91,ty,20,lab,'400','right');
-const by=h-bottom*.48;t('CODEC',w*.135,by,29,lab,'400');t($('codec').value,w*.247,by,39,txt);
-t('CAM',w*.535,by,29,lab,'400');t($('cam').value,w*.625,by,39,txt);t($('recLabel').value,w*.80,by,27,lab,'400');
-if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(w*.88,by,12*sx,0,Math.PI*2);g.fill()}
+const lab=$('labelColor').value,txt=$('textColor').value,ty=top*.53,face=$('font').value;
+function metric(label,value,cx,y,maxWidth,labelSize=25,valueSize=39){
+ const gap=18*sx,ls=labelSize*sc,vs=valueSize*sc;
+ g.font='400 '+ls+'px '+face;const lw=g.measureText(label).width;
+ g.font=$('weight').value+' '+vs+'px '+face;const vw=g.measureText(value).width;
+ const fit=Math.min(1,maxWidth/(lw+gap+vw)),total=(lw+gap+vw)*fit,left=cx-total/2;
+ t(label,left,y,labelSize*fit/sc,lab,'400');
+ t(value,left+(lw+gap)*fit,y,valueSize*fit/sc,txt,$('weight').value);
+}
+metric('FPS',$('fps').value,w*.12,ty,w*.21);
+metric('SHUTTER',$('shutter').value,w*.38,ty,w*.23);
+metric('ISO',$('iso').value,w*.64,ty,w*.20);
+metric('WB',$('wb').value||'5600K',w*.87,ty,w*.22);
+const by=h-bottom*.48;
+metric('CODEC',$('codec').value,w*.27,by,w*.43,24,36);
+metric('CAM',$('cam').value,w*.62,by,w*.27,24,36);
+const recText=$('recLabel').value; t(recText,w*.84,by,24,lab,'400','center');
+if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(w*.91,by,11*sx,0,Math.PI*2);g.fill()}
 }
 function refresh(){draw(preview,1600,900,true);$('scaleOut').value=(+$('scale').value).toFixed(2)+'×';$('thickOut').value=$('thickness').value+' px';[['top','%'],['bottom','%'],['side','%'],['height','%']].forEach(([id,s])=>$(id+'Out').value=$(id).value+s);const [w,h]=$('resolution').value.split('x');$('dims').textContent='16:9 · '+(+w).toLocaleString()+' × '+(+h).toLocaleString()}
 ids.forEach(id=>$(id).addEventListener('input',refresh));$('resolution').addEventListener('change',refresh);
@@ -68,7 +78,7 @@ $('cameraPreset').addEventListener('change',()=>{const p=cameraProfiles[$('camer
 function refreshPresetList(){const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');const sel=$('savedPresets');sel.innerHTML='<option value="">Select saved preset…</option>';Object.keys(all).sort().forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)})}
 $('loadPreset').addEventListener('click',()=>{const n=$('savedPresets').value;if(!n)return;const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');const p=all[n];if(!p)return;Object.entries(p).forEach(([k,v])=>{if($(k))$(k).value=v});refresh();$('status').textContent='Loaded preset: '+n});
 $('deletePreset').addEventListener('click',()=>{const n=$('savedPresets').value;if(!n)return;const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');delete all[n];localStorage.setItem('holyCameraPresets',JSON.stringify(all));refreshPresetList();$('status').textContent='Deleted preset: '+n});
-$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'1000',wb:'',codec:'BRAW Gen5',cam:'SHX1',rec:'on',recLabel:'REC',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
+$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'1000',wb:'5600K',codec:'BRAW Gen5',cam:'SHX1',rec:'on',recLabel:'REC',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
 refresh();refreshPresetList();
 })();
 </script></body></html>
