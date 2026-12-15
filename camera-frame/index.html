@@ -61,13 +61,13 @@ function metric(label,value,cx,y,maxWidth,labelSize=25,valueSize=39,leftAlign=fa
 }
 const by=h-bottom*.48;
 const codecLeft=metric('CODEC',$('codec').value,w*.16,by,w*.22,24,36);
-metric('FORMAT',$('format').value,w*.39,by,w*.20,24,36);
+const formatLeft=metric('FORMAT',$('format').value,w*.39,by,w*.20,24,36);
 const camLeft=metric('CAM',$('cam').value,w*.60,by,w*.17,24,36);
 metric('FPS',$('fps').value,codecLeft,ty,w*.19,25,39,true);
-metric('ISO',$('iso').value,w*.39,ty,w*.19,25,39,true);
-metric('SHUTTER',$('shutter').value,w*.60,ty,w*.21);
-metric('WB',$('wb').value||'5600K',w*.82,ty,w*.18);
-const recText=$('recLabel').value; t(recText,w*.805,by,24,lab,'400','center');
+metric('ISO',$('iso').value,formatLeft,ty,w*.20,25,39,true);
+metric('SHUTTER',$('shutter').value,camLeft,ty,w*.17,25,39,true);
+metric('WB',$('wb').value||'5600K',recLeft,ty,w*.18,25,39,true);
+const recText=$('recLabel').value; g.font='400 '+(24*sc)+'px '+face; const recLeft=w*.805-g.measureText(recText).width/2; t(recText,w*.805,by,24,lab,'400','center');
 if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(w*.84,by,+$('recSize').value*sx,0,Math.PI*2);g.fill()}
 }
 function refresh(){draw(preview,1600,900,true);$('scaleOut').value=(+$('scale').value).toFixed(2)+'×';$('thickOut').value=$('thickness').value+' px';$('recSizeOut').value=$('recSize').value+' px';[['top','%'],['bottom','%'],['side','%'],['height','%']].forEach(([id,s])=>$(id+'Out').value=$(id).value+s);const [w,h]=$('resolution').value.split('x');$('dims').textContent='16:9 · '+(+w).toLocaleString()+' × '+(+h).toLocaleString()}
