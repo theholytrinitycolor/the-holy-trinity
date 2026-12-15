@@ -58,13 +58,13 @@ function metric(label,value,cx,y,maxWidth,labelSize=25,valueSize=39){
  t(label,left,y,labelSize*fit/sc,lab,'400');
  t(value,left+(lw+gap)*fit,y,valueSize*fit/sc,txt,$('weight').value);
 }
-metric('FPS',$('fps').value,w*.12,ty,w*.19);
-metric('ISO',$('iso').value,w*.36,ty,w*.19);
-metric('SHUTTER',$('shutter').value,w*.61,ty,w*.23);
-metric('WB',$('wb').value||'5600K',w*.86,ty,w*.20);
+metric('FPS',$('fps').value,w*.27,ty,w*.19);
+metric('ISO',$('iso').value,w*.50,ty,w*.19);
+metric('SHUTTER',$('shutter').value,w*.73,ty,w*.23);
+metric('WB',$('wb').value||'5600K',w*.92,ty,w*.15);
 const by=h-bottom*.48;
 metric('CODEC',$('codec').value,w*.27,by,w*.43,24,36);
-metric('CAM',$('cam').value,w*.62,by,w*.27,24,36);
+metric('CAM',$('cam').value,w*.50,by,w*.27,24,36);
 const recText=$('recLabel').value; t(recText,w*.84,by,24,lab,'400','center');
 if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(w*.91,by,+$('recSize').value*sx,0,Math.PI*2);g.fill()}
 }
