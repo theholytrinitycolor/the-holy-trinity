@@ -19,6 +19,7 @@
 <div><label>TEXT</label><input id="textColor" type="color" value="#f4f4f4"></div><div><label>LABELS</label><input id="labelColor" type="color" value="#a6a6a6"></div>
 <div><label>FRAME</label><input id="frameColor" type="color" value="#f4f4f4"></div><div><label>REC DOT</label><input id="recColor" type="color" value="#ff2020"></div>
 </div>
+<div style="margin-top:12px"><label>REC indicator size</label><div class="range"><input id="recSize" type="range" min="6" max="26" step="1" value="15"><output id="recSizeOut">15 px</output></div></div>
 <div style="margin-top:12px"><label>Typography scale</label><div class="range"><input id="scale" type="range" min=".65" max="1.5" step=".01" value="1"><output id="scaleOut">1.00×</output></div></div>
 <div style="margin-top:10px"><label>Frame thickness</label><div class="range"><input id="thickness" type="range" min="1" max="8" step=".5" value="3"><output id="thickOut">3 px</output></div></div>
 </div>
@@ -41,7 +42,7 @@
 </main>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), ids=['fps','shutter','iso','wb','codec','cam','rec','recLabel','font','weight','textColor','labelColor','frameColor','recColor','scale','thickness','top','bottom','side','height'];
+const $=id=>document.getElementById(id), ids=['fps','shutter','iso','wb','codec','cam','rec','recLabel','font','weight','textColor','labelColor','frameColor','recColor','recSize','scale','thickness','top','bottom','side','height'];
 const preview=$('preview');let still=null,exportUrl=null;
 function draw(c,w,h,withStill){c.width=w;c.height=h;const g=c.getContext('2d');const sx=w/1600,sy=h/900;const top=h*+$('top').value/100,bottom=h*+$('bottom').value/100,side=w*+$('side').value/100,fh=h*+$('height').value/100,fy=top+(h-top-bottom-fh)/2,fw=w-2*side,sc=sx*+$('scale').value;
 g.clearRect(0,0,w,h);g.fillStyle='#000';g.fillRect(0,0,w,fy);g.fillRect(0,fy+fh,w,h-fy-fh);
@@ -59,15 +60,15 @@ function metric(label,value,cx,y,maxWidth,labelSize=25,valueSize=39){
 }
 metric('FPS',$('fps').value,w*.12,ty,w*.21);
 metric('SHUTTER',$('shutter').value,w*.38,ty,w*.23);
-metric('ISO',$('iso').value,w*.64,ty,w*.20);
-metric('WB',$('wb').value||'5600K',w*.87,ty,w*.22);
+metric('WB',$('wb').value||'5600K',w*.64,ty,w*.18);
+metric('ISO',$('iso').value,w*.84,ty,w*.20);
 const by=h-bottom*.48;
 metric('CODEC',$('codec').value,w*.27,by,w*.43,24,36);
 metric('CAM',$('cam').value,w*.62,by,w*.27,24,36);
 const recText=$('recLabel').value; t(recText,w*.84,by,24,lab,'400','center');
-if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(w*.91,by,11*sx,0,Math.PI*2);g.fill()}
+if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(w*.91,by,+$('recSize').value*sx,0,Math.PI*2);g.fill()}
 }
-function refresh(){draw(preview,1600,900,true);$('scaleOut').value=(+$('scale').value).toFixed(2)+'×';$('thickOut').value=$('thickness').value+' px';[['top','%'],['bottom','%'],['side','%'],['height','%']].forEach(([id,s])=>$(id+'Out').value=$(id).value+s);const [w,h]=$('resolution').value.split('x');$('dims').textContent='16:9 · '+(+w).toLocaleString()+' × '+(+h).toLocaleString()}
+function refresh(){draw(preview,1600,900,true);$('scaleOut').value=(+$('scale').value).toFixed(2)+'×';$('thickOut').value=$('thickness').value+' px';$('recSizeOut').value=$('recSize').value+' px';[['top','%'],['bottom','%'],['side','%'],['height','%']].forEach(([id,s])=>$(id+'Out').value=$(id).value+s);const [w,h]=$('resolution').value.split('x');$('dims').textContent='16:9 · '+(+w).toLocaleString()+' × '+(+h).toLocaleString()}
 ids.forEach(id=>$(id).addEventListener('input',refresh));$('resolution').addEventListener('change',refresh);
 $('photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{still=im;refresh();URL.revokeObjectURL(u)};im.onerror=()=>{$('status').textContent='Could not load this image.';URL.revokeObjectURL(u)};im.src=u});
 $('export').addEventListener('click',()=>{const [w,h]=$('resolution').value.split('x').map(Number);$('status').textContent='Generating '+w+' × '+h+' PNG…';setTimeout(()=>{try{const c=document.createElement('canvas');draw(c,w,h,false);c.toBlob(blob=>{if(!blob){$('status').textContent='Export failed. Try 4K.';return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);$('result').src=exportUrl;$('result').style.display='block';$('download').href=exportUrl;$('download').download='HOLY_CAMERA_FRAME_'+w+'x'+h+'.png';$('download').style.display='inline-block';$('saveHint').style.display='block';$('status').textContent='PNG ready · '+w+' × '+h+' · '+(blob.size/1048576).toFixed(1)+' MB';},'image/png')}catch(err){$('status').textContent='Export error: '+err.message+'. Try 4K.'}},50)});
@@ -78,7 +79,7 @@ $('cameraPreset').addEventListener('change',()=>{const p=cameraProfiles[$('camer
 function refreshPresetList(){const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');const sel=$('savedPresets');sel.innerHTML='<option value="">Select saved preset…</option>';Object.keys(all).sort().forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)})}
 $('loadPreset').addEventListener('click',()=>{const n=$('savedPresets').value;if(!n)return;const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');const p=all[n];if(!p)return;Object.entries(p).forEach(([k,v])=>{if($(k))$(k).value=v});refresh();$('status').textContent='Loaded preset: '+n});
 $('deletePreset').addEventListener('click',()=>{const n=$('savedPresets').value;if(!n)return;const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');delete all[n];localStorage.setItem('holyCameraPresets',JSON.stringify(all));refreshPresetList();$('status').textContent='Deleted preset: '+n});
-$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'1000',wb:'5600K',codec:'BRAW Gen5',cam:'SHX1',rec:'on',recLabel:'REC',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
+$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'1000',wb:'5600K',codec:'BRAW Gen5',cam:'SHX1',rec:'on',recLabel:'REC',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'15',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
 refresh();refreshPresetList();
 })();
 </script></body></html>
