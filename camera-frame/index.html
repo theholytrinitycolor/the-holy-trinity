@@ -58,10 +58,10 @@ function metric(label,value,cx,y,maxWidth,labelSize=25,valueSize=39){
  t(label,left,y,labelSize*fit/sc,lab,'400');
  t(value,left+(lw+gap)*fit,y,valueSize*fit/sc,txt,$('weight').value);
 }
-metric('FPS',$('fps').value,w*.12,ty,w*.21);
-metric('SHUTTER',$('shutter').value,w*.38,ty,w*.23);
-metric('WB',$('wb').value||'5600K',w*.64,ty,w*.18);
-metric('ISO',$('iso').value,w*.84,ty,w*.20);
+metric('FPS',$('fps').value,w*.12,ty,w*.19);
+metric('ISO',$('iso').value,w*.36,ty,w*.19);
+metric('SHUTTER',$('shutter').value,w*.61,ty,w*.23);
+metric('WB',$('wb').value||'5600K',w*.86,ty,w*.20);
 const by=h-bottom*.48;
 metric('CODEC',$('codec').value,w*.27,by,w*.43,24,36);
 metric('CAM',$('cam').value,w*.62,by,w*.27,24,36);
