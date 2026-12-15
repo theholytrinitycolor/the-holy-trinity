@@ -9,7 +9,7 @@
 <section class="panel">
 <div class="group"><h2>CAMERA INFORMATION</h2><div class="grid">
 <div><label>FPS</label><input id="fps" value="24"></div><div><label>SHUTTER</label><input id="shutter" value="180°"></div>
-<div><label>ISO</label><input id="iso" value="800"></div><div><label>WHITE BALANCE</label><input id="wb" value="5600K"></div>
+<div><label>ISO</label><input id="iso" value="800"></div><div><label>IRIS</label><input id="iris" value="T4.0" list="irisValues" placeholder="T4.0 / F4.0"><datalist id="irisValues"><option value="T1.4"><option value="T1.8"><option value="T2.0"><option value="T2.8"><option value="T4.0"><option value="T5.6"><option value="T8"><option value="T11"><option value="T16"><option value="F1.4"><option value="F1.8"><option value="F2.0"><option value="F2.8"><option value="F4.0"><option value="F5.6"><option value="F8"><option value="F11"><option value="F16"></datalist></div><div><label>WHITE BALANCE</label><input id="wb" value="5600K"></div>
 <div><label>CODEC</label><input id="codec" value="Log3G10"></div><div><label>FORMAT</label><input id="format" value="R3D"></div><div><label>CAM</label><input id="cam" value="RED"></div>
 <div><label>REC</label><select id="rec"><option value="on">ON</option><option value="off">OFF</option></select></div><div><label>REC LABEL</label><input id="recLabel" value="REC"></div>
 </div></div>
@@ -38,7 +38,7 @@
 </main>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), ids=['fps','shutter','iso','wb','codec','format','cam','rec','recLabel','centerMark','aspectRatio','font','weight','textColor','labelColor','frameColor','recColor','recSize','scale','thickness','top','bottom','side','height'];
+const $=id=>document.getElementById(id), ids=['fps','shutter','iso','iris','wb','codec','format','cam','rec','recLabel','centerMark','aspectRatio','font','weight','textColor','labelColor','frameColor','recColor','recSize','scale','thickness','top','bottom','side','height'];
 const preview=$('preview');let still=null,exportUrl=null;
 function draw(c,w,h,withStill){c.width=w;c.height=h;const g=c.getContext('2d');const sx=w/1600,sy=h/900;const top=h*+$('top').value/100,bottom=h*+$('bottom').value/100,sideMax=w*+$('side').value/100,availableH=h-top-bottom,ratio=$('aspectRatio').value,customH=h*+$('height').value/100,fwMax=w-2*sideMax;let fw=fwMax,fh=customH,side=sideMax;if(ratio!=='custom'){const r=+ratio;fh=Math.min(customH,availableH,fwMax/r);fw=fh*r;side=(w-fw)/2}const fy=top+(availableH-fh)/2,sc=sx*+$('scale').value;
 g.clearRect(0,0,w,h);g.fillStyle='#000';g.fillRect(0,0,w,fy);g.fillRect(0,fy+fh,w,h-fy-fh);
@@ -62,6 +62,7 @@ const formatLeft=metric('FORMAT',$('format').value,w*.39,by,w*.20,24,36);
 const camLeft=metric('CAM',$('cam').value,w*.60,by,w*.17,24,36);
 metric('FPS',$('fps').value,codecLeft,ty,w*.19,25,39,true);
 metric('ISO',$('iso').value,formatLeft,ty,w*.20,25,39,true);
+metric('IRIS',$('iris').value,w*.50,ty,w*.10,25,39,true);
 metric('SHUTTER',$('shutter').value,camLeft,ty,w*.17,25,39,true);
 const recText=$('recLabel').value;
 g.font='400 '+(24*sc)+'px '+face;
@@ -74,7 +75,7 @@ function refresh(){draw(preview,1600,900,true);$('scaleOut').value=(+$('scale').
 ids.forEach(id=>$(id).addEventListener('input',refresh));$('resolution').addEventListener('change',refresh);
 $('photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{still=im;refresh();URL.revokeObjectURL(u)};im.onerror=()=>{$('status').textContent='Could not load this image.';URL.revokeObjectURL(u)};im.src=u});
 $('export').addEventListener('click',()=>{const [w,h]=$('resolution').value.split('x').map(Number);$('status').textContent='Generating '+w+' × '+h+' PNG…';setTimeout(()=>{try{const c=document.createElement('canvas');draw(c,w,h,false);c.toBlob(blob=>{if(!blob){$('status').textContent='Export failed. Try 4K.';return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);$('result').src=exportUrl;$('result').style.display='block';$('download').href=exportUrl;$('download').download='HOLY_CAMERA_FRAME_'+w+'x'+h+'.png';$('download').style.display='inline-block';$('saveHint').style.display='block';$('status').textContent='PNG ready · '+w+' × '+h+' · '+(blob.size/1048576).toFixed(1)+' MB';},'image/png')}catch(err){$('status').textContent='Export error: '+err.message+'. Try 4K.'}},50)});
-$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'800',wb:'5600K',codec:'Log3G10',format:'R3D',cam:'RED',rec:'on',recLabel:'REC',centerMark:'off',aspectRatio:'custom',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'15',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
+$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'800',iris:'T4.0',wb:'5600K',codec:'Log3G10',format:'R3D',cam:'RED',rec:'on',recLabel:'REC',centerMark:'off',aspectRatio:'custom',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'15',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
 refresh();
 })();
 </script></body></html>
