@@ -69,7 +69,7 @@ g.font='400 '+(24*sc)+'px '+face;
 const recLeft=w*.805,recTextWidth=g.measureText(recText).width;
 metric('WB',$('wb').value||'5600K',recLeft,ty,w*.18,25,39,true);
 t(recText,recLeft,by,24,lab,'400','left');
-if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(recLeft+recTextWidth+28*sx,by,+$('recSize').value*sx,0,Math.PI*2);g.fill()}
+if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(recLeft+recTextWidth+34*sx,by,+$('recSize').value*sx,0,Math.PI*2);g.fill()}
 }
 function refresh(){draw(preview,1600,900,true);$('scaleOut').value=(+$('scale').value).toFixed(2)+'×';$('thickOut').value=$('thickness').value+' px';$('recSizeOut').value=$('recSize').value+' px';[['top','%'],['bottom','%'],['side','%'],['height','%']].forEach(([id,s])=>$(id+'Out').value=$(id).value+s);const [w,h]=$('resolution').value.split('x');$('dims').textContent='16:9 · '+(+w).toLocaleString()+' × '+(+h).toLocaleString()}
 ids.forEach(id=>$(id).addEventListener('input',refresh));$('resolution').addEventListener('change',refresh);
