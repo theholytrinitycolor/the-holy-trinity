@@ -9,8 +9,8 @@
 <section class="panel">
 <div class="group"><h2>CAMERA INFORMATION</h2><div class="grid">
 <div><label>FPS</label><input id="fps" value="24"></div><div><label>SHUTTER</label><input id="shutter" value="180°"></div>
-<div><label>ISO</label><input id="iso" value="1000"></div><div><label>WHITE BALANCE</label><input id="wb" value="5600K"></div>
-<div><label>CODEC</label><input id="codec" value="BRAW Gen5"></div><div><label>CAM</label><input id="cam" value="SHX1"></div>
+<div><label>ISO</label><input id="iso" value="800"></div><div><label>WHITE BALANCE</label><input id="wb" value="5600K"></div>
+<div><label>CODEC</label><input id="codec" value="Log3G10"></div><div><label>CAM</label><input id="cam" value="RED"></div>
 <div><label>REC</label><select id="rec"><option value="on">ON</option><option value="off">OFF</option></select></div><div><label>REC LABEL</label><input id="recLabel" value="REC"></div>
 </div></div>
 <div class="group"><h2>STYLE</h2><div class="grid">
@@ -74,12 +74,12 @@ $('photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[
 $('export').addEventListener('click',()=>{const [w,h]=$('resolution').value.split('x').map(Number);$('status').textContent='Generating '+w+' × '+h+' PNG…';setTimeout(()=>{try{const c=document.createElement('canvas');draw(c,w,h,false);c.toBlob(blob=>{if(!blob){$('status').textContent='Export failed. Try 4K.';return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);$('result').src=exportUrl;$('result').style.display='block';$('download').href=exportUrl;$('download').download='HOLY_CAMERA_FRAME_'+w+'x'+h+'.png';$('download').style.display='inline-block';$('saveHint').style.display='block';$('status').textContent='PNG ready · '+w+' × '+h+' · '+(blob.size/1048576).toFixed(1)+' MB';},'image/png')}catch(err){$('status').textContent='Export error: '+err.message+'. Try 4K.'}},50)});
 $('preset').addEventListener('click',()=>{const name=prompt('Preset name');if(!name)return;try{const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');all[name]=Object.fromEntries(ids.map(id=>[id,$(id).value]));localStorage.setItem('holyCameraPresets',JSON.stringify(all));refreshPresetList();$('savedPresets').value=name;$('status').textContent='Preset saved: '+name}catch(e){$('status').textContent='Preset storage unavailable in this browser.'}});
 
-const cameraProfiles={arri:{cam:'ALEXA 35',codec:'ARRIRAW / LogC4'},red:{cam:'V-RAPTOR',codec:'REDCODE RAW / Log3G10'},venice:{cam:'VENICE 2',codec:'X-OCN / S-Log3'},nikon:{cam:'NIKON ZR',codec:'N-RAW / R3D NE'}};
+const cameraProfiles={arri:{cam:'ALEXA 35',codec:'ARRIRAW / LogC4'},red:{cam:'RED',codec:'Log3G10'},venice:{cam:'VENICE 2',codec:'X-OCN / S-Log3'},nikon:{cam:'NIKON ZR',codec:'N-RAW / R3D NE'}};
 $('cameraPreset').addEventListener('change',()=>{const p=cameraProfiles[$('cameraPreset').value];if(p){$('cam').value=p.cam;$('codec').value=p.codec;refresh();$('status').textContent='Camera profile loaded. Verify codec and recording mode against the actual camera setup.'}});
 function refreshPresetList(){const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');const sel=$('savedPresets');sel.innerHTML='<option value="">Select saved preset…</option>';Object.keys(all).sort().forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)})}
 $('loadPreset').addEventListener('click',()=>{const n=$('savedPresets').value;if(!n)return;const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');const p=all[n];if(!p)return;Object.entries(p).forEach(([k,v])=>{if($(k))$(k).value=v});refresh();$('status').textContent='Loaded preset: '+n});
 $('deletePreset').addEventListener('click',()=>{const n=$('savedPresets').value;if(!n)return;const all=JSON.parse(localStorage.getItem('holyCameraPresets')||'{}');delete all[n];localStorage.setItem('holyCameraPresets',JSON.stringify(all));refreshPresetList();$('status').textContent='Deleted preset: '+n});
-$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'1000',wb:'5600K',codec:'BRAW Gen5',cam:'SHX1',rec:'on',recLabel:'REC',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'15',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
+$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'800',wb:'5600K',codec:'Log3G10',cam:'RED',rec:'on',recLabel:'REC',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'15',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
 refresh();refreshPresetList();
 })();
 </script></body></html>
