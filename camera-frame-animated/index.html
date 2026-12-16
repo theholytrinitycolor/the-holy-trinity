@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101114"><title>HOLY CAMERA FRAME</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#f4f4f4;font:15px/1.45 "Helvetica Neue",Arial,sans-serif}header{padding:18px 16px;border-bottom:1px solid #30333b;letter-spacing:.16em;font-weight:700}header small{display:block;color:#a6a6a6;font-size:10px;letter-spacing:.12em;margin-top:3px}main{max-width:1180px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:14px}.panel{background:#191b20;border:1px solid #30333b;border-radius:10px;padding:14px;min-width:0}h2{font-size:11px;letter-spacing:.15em;color:#c5c8cf;margin:0 0 12px}.group{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #30333b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:11px;color:#a6a6a6;margin:0 0 5px}input,select,button{font:inherit}input[type=text],select{width:100%;padding:10px;background:#101216;border:1px solid #41454f;border-radius:6px;color:#fff;min-width:0}input[type=color]{width:100%;height:38px;background:#101216;border:1px solid #41454f;border-radius:6px}input[type=range]{width:100%;accent-color:#eee}.range{display:flex;gap:8px;align-items:center}.range output{font-size:11px;color:#aaa;min-width:44px;text-align:right}.actions{display:flex;flex-wrap:wrap;gap:8px}button{border:1px solid #555b66;border-radius:7px;background:#292d35;color:#fff;padding:11px 13px;cursor:pointer}button.primary{background:#f1f1f1;color:#101114;border-color:#f1f1f1;font-weight:700}.hint,.status{font-size:12px;color:#a6a6a6}.status{margin-top:10px;min-height:18px}.stage{display:flex;flex-direction:column;gap:10px}.stageHead{display:flex;justify-content:space-between;gap:8px;align-items:center}.stageHead h2{margin:0}.stage canvas{display:block;width:100%;height:auto;background:#080808;border:1px solid #383b43;border-radius:7px}.exportImg{display:none;width:100%;height:auto;margin-top:10px;border:1px solid #454a55;border-radius:6px;background:#000}.download{display:none;color:#fff;margin-top:10px}.file{width:100%;font-size:12px;color:#bbb}.note{font-size:12px;color:#a6a6a6}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.stage{order:-1}.panel{padding:12px}.stage canvas{max-height:none}.stageHead{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header>HOLY CAMERA FRAME<small>CINEMATIC METADATA OVERLAY GENERATOR</small></header>
+<main>
+<section class="panel">
+<div class="group"><h2>CAMERA INFORMATION</h2><div class="grid">
+<div><label>FPS</label><input id="fps" value="24"></div><div><label>SHUTTER</label><input id="shutter" value="180°"></div>
+<div><label>ISO</label><input id="iso" value="800"></div><div><label>IRIS</label><input id="iris" value="T4.0" list="irisValues" placeholder="T4.0 / F4.0"><datalist id="irisValues"><option value="T1.4"><option value="T1.8"><option value="T2.0"><option value="T2.8"><option value="T4.0"><option value="T5.6"><option value="T8"><option value="T11"><option value="T16"><option value="F1.4"><option value="F1.8"><option value="F2.0"><option value="F2.8"><option value="F4.0"><option value="F5.6"><option value="F8"><option value="F11"><option value="F16"></datalist></div><div><label>WHITE BALANCE</label><input id="wb" value="5600K"></div>
+<div><label>CODEC</label><input id="codec" value="Log3G10"></div><div><label>FORMAT</label><input id="format" value="R3D"></div><div><label>CAM</label><input id="cam" value="RED"></div>
+<div><label>REC</label><select id="rec"><option value="on">ON</option><option value="off">OFF</option></select></div><div><label>REC LABEL</label><input id="recLabel" value="REC"></div>
+</div></div>
+<div class="group"><h2>PRESETS</h2>
+<div><label>CAMERA PRESET</label><select id="cameraPreset"><option value="">SELECT CAMERA</option><option value="red">RED</option><option value="arri">ARRI ALEXA 35</option><option value="venice">SONY VENICE 2</option><option value="nikon">NIKON ZR</option></select></div>
+<div style="margin-top:10px"><label>SAVED CUSTOM PRESETS</label><select id="savedPresets"><option value="">SELECT SAVED PRESET</option></select></div>
+<div class="actions" style="margin-top:10px"><button id="loadPreset">LOAD</button><button id="savePreset">SAVE CURRENT</button><button id="deletePreset">DELETE</button></div>
+<p class="hint">Camera presets set the camera, codec and recording format. Custom presets save all current camera, style and layout settings in this browser.</p>
+<div class="status" id="presetStatus" aria-live="polite"></div>
+</div>
+<div class="group"><h2>STYLE</h2><div class="grid">
+<div><label>FONT</label><select id="font"><option value="Inter, Arial, sans-serif" selected>Inter</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Courier New, monospace">Courier New</option></select></div>
+<div><label>VALUE WEIGHT</label><select id="weight"><option value="400">Regular</option><option value="500" selected>Medium</option><option value="600">Semibold</option><option value="700">Bold</option></select></div>
+<div><label>TEXT</label><input id="textColor" type="color" value="#f4f4f4"></div><div><label>LABELS</label><input id="labelColor" type="color" value="#a6a6a6"></div>
+<div><label>FRAME</label><input id="frameColor" type="color" value="#f4f4f4"></div><div><label>REC DOT</label><input id="recColor" type="color" value="#ff2020"></div><div><label>CENTER MARK</label><select id="centerMark"><option value="off">OFF</option><option value="dot">DOT</option><option value="cross">CROSS</option></select></div>
+</div>
+<div style="margin-top:12px"><label>Typography scale</label><div class="range"><input id="scale" type="range" min=".65" max="1.5" step=".01" value="1"><output id="scaleOut">1.00×</output></div></div>
+<div style="margin-top:10px"><label>Frame thickness</label><div class="range"><input id="thickness" type="range" min="1" max="20" step=".5" value="3"><output id="thickOut">3 px</output></div></div>
+<div style="margin-top:12px"><label>REC indicator size</label><div class="range"><input id="recSize" type="range" min="6" max="26" step="1" value="15"><output id="recSizeOut">15 px</output></div></div>
+</div>
+<div class="group"><h2>LAYOUT</h2><div class="grid">
+<div><label>Top band</label><div class="range"><input id="top" type="range" min="6" max="18" value="11"><output id="topOut">11%</output></div></div>
+<div><label>Bottom band</label><div class="range"><input id="bottom" type="range" min="6" max="20" value="11"><output id="bottomOut">11%</output></div></div>
+<div><label>Side margin</label><div class="range"><input id="side" type="range" min="0" max="25" step=".1" value="7.3"><output id="sideOut">7.3%</output></div></div>
+<div><label>Image window height</label><div class="range"><input id="height" type="range" min="55" max="78" step=".5" value="68.5"><output id="heightOut">68.5%</output></div></div>
+<div><label>Frame aspect ratio</label><select id="aspectRatio"><option value="custom">CUSTOM</option><option value="1.7777778">16:9</option><option value="1.85">1.85:1</option><option value="2">2.00:1</option><option value="2.2">2.20:1</option><option value="2.35">2.35:1</option><option value="2.39">2.39:1</option><option value="2.4">2.40:1</option><option value="1.5">3:2</option><option value="1.3333333">4:3</option><option value="1">1:1</option><option value="0.5625">9:16</option></select></div>
+</div></div>
+<div class="group"><h2>PREVIEW FOOTAGE</h2><input class="file" id="photo" type="file" accept="image/*"><p class="hint">Load a still image to preview the frame over it. The exported PNG keeps the centre transparent.</p></div>
+<div><h2>EXPORT</h2><label>Resolution</label><select id="resolution"><option value="3840x2160">4K UHD · 3840 × 2160</option><option value="4096x2160">4K DCI · 4096 × 2160</option><option value="6144x3456" selected>6K · 6144 × 3456</option><option value="7680x4320">8K UHD · 7680 × 4320</option></select>
+<div class="actions" style="margin-top:12px"><button class="primary" id="export">GENERATE PNG</button><button id="reset">RESET</button></div><div class="status" id="status">Ready. Export creates a transparent PNG overlay.</div><img class="exportImg" id="result" alt="Generated transparent overlay"><a class="download" id="download" download="HOLY_CAMERA_FRAME.png">Download PNG</a><p class="hint" id="saveHint" style="display:none">On iPhone: touch and hold the generated image and choose Save to Photos, or use Download PNG to save it to Files.</p>
+</div></section>
+<section class="panel stage"><div class="stageHead"><h2>LIVE COMPOSITION PREVIEW</h2><span class="hint" id="dims">16:9 · 6144 × 3456</span></div><canvas id="preview" width="1600" height="900"></canvas><p class="note">Place the exported PNG on a video track above your footage in DaVinci Resolve. The transparent centre reveals the footage underneath.</p></section>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), ids=['fps','shutter','iso','iris','wb','codec','format','cam','rec','recLabel','centerMark','aspectRatio','font','weight','textColor','labelColor','frameColor','recColor','recSize','scale','thickness','top','bottom','side','height'];
+const preview=$('preview');let still=null,exportUrl=null;
+function draw(c,w,h,withStill){c.width=w;c.height=h;const g=c.getContext('2d');const sx=w/1600,sy=h/900;const top=h*+$('top').value/100,bottom=h*+$('bottom').value/100,sideMax=w*+$('side').value/100,availableH=h-top-bottom,ratio=$('aspectRatio').value,customH=h*+$('height').value/100,fwMax=w-2*sideMax;let fw=fwMax,fh=customH,side=sideMax;if(ratio!=='custom'){const r=+ratio;fh=Math.min(customH,availableH,fwMax/r);fw=fh*r;side=(w-fw)/2}const fy=top+(availableH-fh)/2,sc=sx*+$('scale').value;
+g.clearRect(0,0,w,h);g.fillStyle='#000';g.fillRect(0,0,w,fy);g.fillRect(0,fy+fh,w,h-fy-fh);
+if(withStill&&still){g.save();g.beginPath();g.rect(side,fy,fw,fh);g.clip();const ar=still.width/still.height,tar=fw/fh;let dw,dh,dx,dy;if(ar>tar){dh=fh;dw=dh*ar;dx=side+(fw-dw)/2;dy=fy}else{dw=fw;dh=dw/ar;dx=side;dy=fy+(fh-dh)/2}g.drawImage(still,dx,dy,dw,dh);g.restore()}
+g.strokeStyle=$('frameColor').value;g.lineWidth=+$('thickness').value*sx;g.strokeRect(side,fy,fw,fh);
+const mark=$('centerMark').value,mx=side+fw/2,my=fy+fh/2;if(mark==='dot'){g.fillStyle=$('textColor').value;g.beginPath();g.arc(mx,my,3*sx,0,Math.PI*2);g.fill()}else if(mark==='cross'){g.strokeStyle=$('textColor').value;g.lineWidth=2*sx;g.lineCap='butt';g.beginPath();g.moveTo(mx-12*sx,my);g.lineTo(mx+12*sx,my);g.moveTo(mx,my-12*sx);g.lineTo(mx,my+12*sx);g.stroke()}
+function t(str,x,y,size,color,weight='400',align='left'){g.font=weight+' '+(size*sc)+'px '+$('font').value;g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(str,x,y)}
+const lab=$('labelColor').value,txt=$('textColor').value,ty=top*.53,face=$('font').value;
+function metric(label,value,cx,y,maxWidth,labelSize=25,valueSize=39,leftAlign=false){
+ const gap=18*sx,ls=labelSize*sc,vs=valueSize*sc;
+ g.font='400 '+ls+'px '+face;const lw=g.measureText(label).width;
+ g.font=$('weight').value+' '+vs+'px '+face;const vw=g.measureText(value).width;
+ const fit=Math.min(1,maxWidth/(lw+gap+vw)),total=(lw+gap+vw)*fit,left=leftAlign?cx:cx-total/2;
+ t(label,left,y,labelSize*fit,lab,'400');
+ t(value,left+(lw+gap)*fit,y,valueSize*fit,txt,$('weight').value);
+ return left;
+}
+const by=h-bottom*.48;
+const codecLeft=metric('CODEC',$('codec').value,w*.16,by,w*.22,24,36);
+const formatLeft=metric('FORMAT',$('format').value,w*.39,by,w*.20,24,36);
+const camLeft=metric('CAM',$('cam').value,w*.65,by,w*.14,24,36);
+metric('FPS',$('fps').value,codecLeft,ty,w*.19,25,39,true);
+metric('ISO',$('iso').value,formatLeft,ty,w*.20,25,39,true);
+metric('IRIS',$('iris').value,w*.505,ty,w*.13,25,39,false);
+metric('SHUTTER',$('shutter').value,camLeft,ty,w*.17,25,39,true);
+const recText=$('recLabel').value;
+g.font='400 '+(24*sc)+'px '+face;
+const recLeft=w*.805,recTextWidth=g.measureText(recText).width;
+metric('WB',$('wb').value||'5600K',recLeft,ty,w*.18,25,39,true);
+t(recText,recLeft,by,24,lab,'400','left');
+if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(recLeft+recTextWidth+34*sx,by,+$('recSize').value*sx,0,Math.PI*2);g.fill()}
+}
+function refresh(){draw(preview,1600,900,true);$('scaleOut').value=(+$('scale').value).toFixed(2)+'×';$('thickOut').value=$('thickness').value+' px';$('recSizeOut').value=$('recSize').value+' px';[['top','%'],['bottom','%'],['side','%'],['height','%']].forEach(([id,s])=>$(id+'Out').value=$(id).value+s);const [w,h]=$('resolution').value.split('x');$('dims').textContent='16:9 · '+(+w).toLocaleString()+' × '+(+h).toLocaleString()}
+ids.forEach(id=>$(id).addEventListener('input',refresh));$('resolution').addEventListener('change',refresh);
+$('photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{still=im;refresh();URL.revokeObjectURL(u)};im.onerror=()=>{$('status').textContent='Could not load this image.';URL.revokeObjectURL(u)};im.src=u});
+$('export').addEventListener('click',()=>{const [w,h]=$('resolution').value.split('x').map(Number);$('status').textContent='Generating '+w+' × '+h+' PNG…';setTimeout(()=>{try{const c=document.createElement('canvas');draw(c,w,h,false);c.toBlob(blob=>{if(!blob){$('status').textContent='Export failed. Try 4K.';return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);$('result').src=exportUrl;$('result').style.display='block';$('download').href=exportUrl;$('download').download='HOLY_CAMERA_FRAME_'+w+'x'+h+'.png';$('download').style.display='inline-block';$('saveHint').style.display='block';$('status').textContent='PNG ready · '+w+' × '+h+' · '+(blob.size/1048576).toFixed(1)+' MB';},'image/png')}catch(err){$('status').textContent='Export error: '+err.message+'. Try 4K.'}},50)});
+$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'800',iris:'T4.0',wb:'5600K',codec:'Log3G10',format:'R3D',cam:'RED',rec:'on',recLabel:'REC',centerMark:'off',aspectRatio:'custom',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'15',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
+const cameraProfiles={
+red:{cam:'RED',codec:'Log3G10',format:'R3D'},
+arri:{cam:'ARRI ALEXA 35',codec:'LogC4',format:'ARRIRAW'},
+venice:{cam:'SONY VENICE 2',codec:'S-Log3',format:'X-OCN'},
+nikon:{cam:'NIKON ZR',codec:'N-RAW',format:'N-RAW'}
+};
+const presetStorageKey='holyCameraFramePresetsV1';
+function collectSettings(){const data={};ids.forEach(id=>{const el=$(id);if(el)data[id]=el.value});data.resolution=$('resolution').value;return data}
+function applySettings(data){Object.entries(data||{}).forEach(([id,value])=>{const el=$(id);if(el&&value!==undefined)el.value=value});if(data&&data.resolution)$('resolution').value=data.resolution;refresh()}
+function readPresets(){try{return JSON.parse(localStorage.getItem(presetStorageKey)||'{}')}catch(e){return {}}}
+function writePresets(data){try{localStorage.setItem(presetStorageKey,JSON.stringify(data));return true}catch(e){$('presetStatus').textContent='Could not save presets in this browser.';return false}}
+function refreshPresetList(selected='') {const select=$('savedPresets'),data=readPresets();select.innerHTML='<option value="">SELECT SAVED PRESET</option>';Object.keys(data).sort((a,b)=>a.localeCompare(b)).forEach(name=>{const opt=document.createElement('option');opt.value=name;opt.textContent=name;select.appendChild(opt)});if(selected&&data[selected])select.value=selected}
+$('cameraPreset').addEventListener('change',()=>{const p=cameraProfiles[$('cameraPreset').value];if(!p)return;Object.entries(p).forEach(([id,value])=>$(id).value=value);refresh();$('presetStatus').textContent='Camera preset applied.'});
+$('savePreset').addEventListener('click',()=>{const name=prompt('Name this preset');if(!name||!name.trim())return;const clean=name.trim().slice(0,40),data=readPresets();data[clean]=collectSettings();if(writePresets(data)){refreshPresetList(clean);$('presetStatus').textContent='Preset saved: '+clean}});
+$('loadPreset').addEventListener('click',()=>{const name=$('savedPresets').value,data=readPresets();if(!name||!data[name]){$('presetStatus').textContent='Select a saved preset first.';return}applySettings(data[name]);$('presetStatus').textContent='Preset loaded: '+name});
+$('deletePreset').addEventListener('click',()=>{const name=$('savedPresets').value,data=readPresets();if(!name||!data[name]){$('presetStatus').textContent='Select a saved preset first.';return}if(!confirm('Delete preset "'+name+'"?'))return;delete data[name];if(writePresets(data)){refreshPresetList();$('presetStatus').textContent='Preset deleted.'}});
+refreshPresetList();
+refresh();
+})();
+</script></body></html>
