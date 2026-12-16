@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101114"><title>HOLY CAMERA FRAME</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101114"><title>HOLY CAMERA FRAME — ANIMATED</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101114;color:#f4f4f4;font:15px/1.45 "Helvetica Neue",Arial,sans-serif}header{padding:18px 16px;border-bottom:1px solid #30333b;letter-spacing:.16em;font-weight:700}header small{display:block;color:#a6a6a6;font-size:10px;letter-spacing:.12em;margin-top:3px}main{max-width:1180px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:14px}.panel{background:#191b20;border:1px solid #30333b;border-radius:10px;padding:14px;min-width:0}h2{font-size:11px;letter-spacing:.15em;color:#c5c8cf;margin:0 0 12px}.group{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #30333b}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:11px;color:#a6a6a6;margin:0 0 5px}input,select,button{font:inherit}input[type=text],select{width:100%;padding:10px;background:#101216;border:1px solid #41454f;border-radius:6px;color:#fff;min-width:0}input[type=color]{width:100%;height:38px;background:#101216;border:1px solid #41454f;border-radius:6px}input[type=range]{width:100%;accent-color:#eee}.range{display:flex;gap:8px;align-items:center}.range output{font-size:11px;color:#aaa;min-width:44px;text-align:right}.actions{display:flex;flex-wrap:wrap;gap:8px}button{border:1px solid #555b66;border-radius:7px;background:#292d35;color:#fff;padding:11px 13px;cursor:pointer}button.primary{background:#f1f1f1;color:#101114;border-color:#f1f1f1;font-weight:700}.hint,.status{font-size:12px;color:#a6a6a6}.status{margin-top:10px;min-height:18px}.stage{display:flex;flex-direction:column;gap:10px}.stageHead{display:flex;justify-content:space-between;gap:8px;align-items:center}.stageHead h2{margin:0}.stage canvas{display:block;width:100%;height:auto;background:#080808;border:1px solid #383b43;border-radius:7px}.exportImg{display:none;width:100%;height:auto;margin-top:10px;border:1px solid #454a55;border-radius:6px;background:#000}.download{display:none;color:#fff;margin-top:10px}.file{width:100%;font-size:12px;color:#bbb}.note{font-size:12px;color:#a6a6a6}
 @media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.stage{order:-1}.panel{padding:12px}.stage canvas{max-height:none}.stageHead{align-items:flex-start;flex-direction:column}}
 </style></head><body>
-<header>HOLY CAMERA FRAME<small>CINEMATIC METADATA OVERLAY GENERATOR</small></header>
+<header>HOLY CAMERA FRAME — ANIMATED<small>CINEMATIC METADATA OVERLAY GENERATOR</small></header>
 <main>
 <section class="panel">
 <div class="group"><h2>CAMERA INFORMATION</h2><div class="grid">
@@ -13,6 +13,17 @@
 <div><label>CODEC</label><input id="codec" value="Log3G10"></div><div><label>FORMAT</label><input id="format" value="R3D"></div><div><label>CAM</label><input id="cam" value="RED"></div>
 <div><label>REC</label><select id="rec"><option value="on">ON</option><option value="off">OFF</option></select></div><div><label>REC LABEL</label><input id="recLabel" value="REC"></div>
 </div></div>
+<div class="group"><h2>ANIMATION</h2>
+<div class="grid">
+<div><label>REC BLINK</label><select id="recBlink"><option value="on">ON</option><option value="off">OFF</option></select></div>
+<div><label>BLINK RATE</label><select id="blinkRate"><option value="1">1 Hz</option><option value="2">2 Hz</option><option value="0.5">0.5 Hz</option></select></div>
+<div><label>TIMECODE</label><select id="timecodeEnabled"><option value="on">ON</option><option value="off">OFF</option></select></div>
+<div><label>START TIMECODE</label><input id="startTimecode" value="00:00:00:00"></div>
+</div>
+<div class="actions" style="margin-top:10px"><button class="primary" id="tcStart">START</button><button id="tcStop">STOP</button><button id="tcReset">RESET</button></div>
+<div class="status" id="animationStatus">Animation stopped.</div>
+<p class="hint">The preview runs in real time. FPS follows the camera FPS setting.</p>
+</div>
 <div class="group"><h2>PRESETS</h2>
 <div><label>CAMERA PRESET</label><select id="cameraPreset"><option value="">SELECT CAMERA</option><option value="red">RED</option><option value="arri">ARRI ALEXA 35</option><option value="venice">SONY VENICE 2</option><option value="nikon">NIKON ZR</option></select></div>
 <div style="margin-top:10px"><label>SAVED CUSTOM PRESETS</label><select id="savedPresets"><option value="">SELECT SAVED PRESET</option></select></div>
@@ -46,7 +57,7 @@
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), ids=['fps','shutter','iso','iris','wb','codec','format','cam','rec','recLabel','centerMark','aspectRatio','font','weight','textColor','labelColor','frameColor','recColor','recSize','scale','thickness','top','bottom','side','height'];
-const preview=$('preview');let still=null,exportUrl=null;
+const preview=$('preview');let still=null,exportUrl=null,animRunning=false,animStart=0,animBaseFrames=0,animNowFrames=0,rafId=0;let recBlinkVisible=true;
 function draw(c,w,h,withStill){c.width=w;c.height=h;const g=c.getContext('2d');const sx=w/1600,sy=h/900;const top=h*+$('top').value/100,bottom=h*+$('bottom').value/100,sideMax=w*+$('side').value/100,availableH=h-top-bottom,ratio=$('aspectRatio').value,customH=h*+$('height').value/100,fwMax=w-2*sideMax;let fw=fwMax,fh=customH,side=sideMax;if(ratio!=='custom'){const r=+ratio;fh=Math.min(customH,availableH,fwMax/r);fw=fh*r;side=(w-fw)/2}const fy=top+(availableH-fh)/2,sc=sx*+$('scale').value;
 g.clearRect(0,0,w,h);g.fillStyle='#000';g.fillRect(0,0,w,fy);g.fillRect(0,fy+fh,w,h-fy-fh);
 if(withStill&&still){g.save();g.beginPath();g.rect(side,fy,fw,fh);g.clip();const ar=still.width/still.height,tar=fw/fh;let dw,dh,dx,dy;if(ar>tar){dh=fh;dw=dh*ar;dx=side+(fw-dw)/2;dy=fy}else{dw=fw;dh=dw/ar;dx=side;dy=fy+(fh-dh)/2}g.drawImage(still,dx,dy,dw,dh);g.restore()}
@@ -76,7 +87,7 @@ g.font='400 '+(24*sc)+'px '+face;
 const recLeft=w*.805,recTextWidth=g.measureText(recText).width;
 metric('WB',$('wb').value||'5600K',recLeft,ty,w*.18,25,39,true);
 t(recText,recLeft,by,24,lab,'400','left');
-if($('rec').value==='on'){g.beginPath();g.fillStyle=$('recColor').value;g.arc(recLeft+recTextWidth+34*sx,by,+$('recSize').value*sx,0,Math.PI*2);g.fill()}
+if($('rec').value==='on'&&(!$('recBlink')||$('recBlink').value==='off'||recBlinkVisible)){g.beginPath();g.fillStyle=$('recColor').value;g.arc(recLeft+recTextWidth+34*sx,by,+$('recSize').value*sx,0,Math.PI*2);g.fill()}\nif($('timecodeEnabled')&&$('timecodeEnabled').value==='on'){const fps=Math.max(1,parseFloat($('fps').value)||24),n=Math.max(0,Math.floor(animNowFrames)),ff=n%Math.round(fps),totalSec=Math.floor(n/Math.round(fps)),ss=totalSec%60,mm=Math.floor(totalSec/60)%60,hh=Math.floor(totalSec/3600);const tc=[hh,mm,ss,ff].map(v=>String(v).padStart(2,'0')).join(':');g.font=$('weight').value+' '+(24*sc)+'px '+face;g.fillStyle=txt;g.textAlign='right';g.textBaseline='middle';g.fillText(tc,w*.965,by)}
 }
 function refresh(){draw(preview,1600,900,true);$('scaleOut').value=(+$('scale').value).toFixed(2)+'×';$('thickOut').value=$('thickness').value+' px';$('recSizeOut').value=$('recSize').value+' px';[['top','%'],['bottom','%'],['side','%'],['height','%']].forEach(([id,s])=>$(id+'Out').value=$(id).value+s);const [w,h]=$('resolution').value.split('x');$('dims').textContent='16:9 · '+(+w).toLocaleString()+' × '+(+h).toLocaleString()}
 ids.forEach(id=>$(id).addEventListener('input',refresh));$('resolution').addEventListener('change',refresh);
