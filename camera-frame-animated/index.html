@@ -104,6 +104,8 @@ async function exportAnimatedMov(){
  const previous={running:animRunning,frames:animNowFrames,base:animBaseFrames,start:animStart,blink:recBlinkVisible};
  let encoder=null,mode='pool';
  movExporting=true;
+ if(rafId)cancelAnimationFrame(rafId);
+ animRunning=false;
  $('exportMov').disabled=true;$('export').disabled=true;
  link.style.display='none';progress.style.display='block';progress.value=0;
  status.textContent='Loading ProRes 4444 encoder…';
@@ -174,7 +176,7 @@ arri:{cam:'ARRI ALEXA 35',codec:'LogC4',format:'ARRIRAW'},
 venice:{cam:'SONY VENICE 2',codec:'S-Log3',format:'X-OCN'},
 nikon:{cam:'NIKON ZR',codec:'N-RAW',format:'N-RAW'}
 };
-const presetStorageKey='holyCameraFramePresetsV1';
+const presetStorageKey='holyCameraFrameAnimatedPresetsV1';
 function collectSettings(){const data={};ids.forEach(id=>{const el=$(id);if(el)data[id]=el.value});data.resolution=$('resolution').value;return data}
 function applySettings(data){Object.entries(data||{}).forEach(([id,value])=>{const el=$(id);if(el&&value!==undefined)el.value=value});if(data&&data.resolution)$('resolution').value=data.resolution;refresh()}
 function readPresets(){try{return JSON.parse(localStorage.getItem(presetStorageKey)||'{}')}catch(e){return {}}}
