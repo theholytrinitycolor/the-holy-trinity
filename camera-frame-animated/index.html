@@ -50,7 +50,7 @@
 </div></div>
 <div class="group"><h2>PREVIEW FOOTAGE</h2><input class="file" id="photo" type="file" accept="image/*"><p class="hint">Load a still image to preview the frame over it. The exported PNG keeps the centre transparent.</p></div>
 <div><h2>EXPORT</h2><label>Resolution</label><select id="resolution"><option value="3840x2160">4K UHD · 3840 × 2160</option><option value="4096x2160">4K DCI · 4096 × 2160</option><option value="6144x3456" selected>6K · 6144 × 3456</option><option value="7680x4320">8K UHD · 7680 × 4320</option></select>
-<div class="actions" style="margin-top:12px"><button class="primary" id="export">GENERATE PNG</button><button id="reset">RESET</button></div><div class="status" id="status">Ready. Export creates a transparent PNG overlay.</div><img class="exportImg" id="result" alt="Generated transparent overlay"><a class="download" id="download" download="HOLY_CAMERA_FRAME.png">Download PNG</a><p class="hint" id="saveHint" style="display:none">On iPhone: touch and hold the generated image and choose Save to Photos, or use Download PNG to save it to Files.</p>
+<div style="margin-top:10px"><label>ANIMATION DURATION</label><select id="movDuration"><option value="2">2 seconds</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div><div class="actions" style="margin-top:12px"><button class="primary" id="export">GENERATE PNG</button><button class="primary" id="exportMov">EXPORT MOV · PRORES 4444</button><button id="reset">RESET</button></div><div class="status" id="status">Ready. PNG export creates a transparent still overlay.</div><progress id="movProgress" max="100" value="0" style="display:none;width:100%;height:8px;margin-top:8px;accent-color:#ff2020"></progress><a class="download" id="movDownload" download="HOLY_CAMERA_FRAME_ANIMATED.mov">Download MOV · ProRes 4444</a><img class="exportImg" id="result" alt="Generated transparent overlay"><a class="download" id="download" download="HOLY_CAMERA_FRAME.png">Download PNG</a><p class="hint" id="saveHint" style="display:none">On iPhone: touch and hold the generated image and choose Save to Photos, or use Download PNG to save it to Files.</p><p class="hint">MOV export uses ProRes 4444 with Alpha transparency. Encoding runs locally in this browser.</p>
 </div></section>
 <section class="panel stage"><div class="stageHead"><h2>LIVE COMPOSITION PREVIEW</h2><span class="hint" id="dims">16:9 · 6144 × 3456</span></div><canvas id="preview" width="1600" height="900"></canvas><p class="note">Place the exported PNG on a video track above your footage in DaVinci Resolve. The transparent centre reveals the footage underneath.</p></section>
 </main>
@@ -93,6 +93,79 @@ if($('timecodeEnabled')&&$('timecodeEnabled').value==='on'){const fps=Math.max(1
 function refresh(){draw(preview,1600,900,true);$('scaleOut').value=(+$('scale').value).toFixed(2)+'×';$('thickOut').value=$('thickness').value+' px';$('recSizeOut').value=$('recSize').value+' px';[['top','%'],['bottom','%'],['side','%'],['height','%']].forEach(([id,s])=>$(id+'Out').value=$(id).value+s);const [w,h]=$('resolution').value.split('x');$('dims').textContent='16:9 · '+(+w).toLocaleString()+' × '+(+h).toLocaleString()}
 ids.forEach(id=>$(id).addEventListener('input',refresh));$('resolution').addEventListener('change',refresh);
 $('photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{still=im;refresh();URL.revokeObjectURL(u)};im.onerror=()=>{$('status').textContent='Could not load this image.';URL.revokeObjectURL(u)};im.src=u});
+let movExporting=false,movUrl=null;
+async function exportAnimatedMov(){
+ if(movExporting)return;
+ const fps=Math.max(1,parseFloat($('fps').value)||24);
+ const duration=Math.max(1,parseFloat($('movDuration').value)||3);
+ const totalFrames=Math.max(1,Math.round(fps*duration));
+ const [w,h]=$('resolution').value.split('x').map(Number);
+ const progress=$('movProgress'),status=$('status'),link=$('movDownload');
+ const previous={running:animRunning,frames:animNowFrames,base:animBaseFrames,start:animStart,blink:recBlinkVisible};
+ let encoder=null,mode='pool';
+ movExporting=true;
+ $('exportMov').disabled=true;$('export').disabled=true;
+ link.style.display='none';progress.style.display='block';progress.value=0;
+ status.textContent='Loading ProRes 4444 encoder…';
+ try{
+  const [parallel,core]=await Promise.all([
+   import('https://esm.sh/prores-wasm-encoder@1.0.3/parallel'),
+   import('https://esm.sh/prores-wasm-encoder@1.0.3')
+  ]);
+  const workers=Math.max(1,Math.min(4,navigator.hardwareConcurrency||2));
+  try{
+   encoder=await parallel.createProResEncoderPool({width:w,height:h,frameRate:fps,profile:core.ProResProfile.P4444,workers});
+  }catch(poolError){
+   mode='single';
+   encoder=await core.createProResEncoder();
+   encoder.initialize({width:w,height:h,frameRate:fps,profile:core.ProResProfile.P4444});
+  }
+  const frameCanvas=document.createElement('canvas');
+  frameCanvas.width=w;frameCanvas.height=h;
+  const startFrame=previous.running
+   ? previous.base+Math.floor((performance.now()-previous.start)/1000*fps)
+   : animNowFrames;
+  animRunning=true;
+  status.textContent='Encoding ProRes 4444 · '+w+' × '+h+' · '+fps+' fps';
+  for(let i=0;i<totalFrames;i++){
+   animNowFrames=startFrame+i;
+   const rate=Math.max(.1,parseFloat($('blinkRate').value)||.5);
+   recBlinkVisible=(Math.floor((i/fps)*rate*2)%2)===0;
+   draw(frameCanvas,w,h,false);
+   if(mode==='pool') await encoder.addFrameFromCanvas(frameCanvas);
+   else encoder.addFrameFromCanvas(frameCanvas);
+   if(i%Math.max(1,Math.floor(totalFrames/100))===0||i===totalFrames-1){
+    progress.value=Math.round((i+1)/totalFrames*95);
+    status.textContent='Encoding ProRes 4444 · '+(i+1)+' / '+totalFrames+' frames';
+    await new Promise(resolve=>setTimeout(resolve,0));
+   }
+  }
+  status.textContent='Finalizing MOV…';
+  const blob=mode==='pool'?await encoder.finalizeToBlob():await encoder.finalizeToBlob();
+  if(!blob||!blob.size)throw new Error('Encoder returned an empty MOV file.');
+  if(movUrl)URL.revokeObjectURL(movUrl);
+  movUrl=URL.createObjectURL(blob);
+  link.href=movUrl;
+  link.download='HOLY_CAMERA_FRAME_ANIMATED_'+w+'x'+h+'_'+String(fps).replace('.','-')+'fps.mov';
+  link.style.display='inline-block';
+  progress.value=100;
+  status.textContent='MOV ready · ProRes 4444 + Alpha · '+(blob.size/1048576).toFixed(1)+' MB · '+totalFrames+' frames';
+ }catch(err){
+  status.textContent='MOV export failed: '+(err&&err.message?err.message:String(err));
+ }finally{
+  try{if(encoder&&encoder.destroy)await encoder.destroy()}catch(e){}
+  animRunning=previous.running;
+  animNowFrames=previous.running
+   ? previous.base+Math.floor((performance.now()-previous.start)/1000*fps)
+   : previous.frames;
+  animBaseFrames=animNowFrames;
+  recBlinkVisible=previous.blink;
+  if(previous.running){animStart=performance.now();rafId=requestAnimationFrame(animationTick)}
+  else draw(preview,1600,900,true);
+  movExporting=false;$('exportMov').disabled=false;$('export').disabled=false;
+ }
+}
+$('exportMov').addEventListener('click',exportAnimatedMov);
 $('export').addEventListener('click',()=>{const [w,h]=$('resolution').value.split('x').map(Number);$('status').textContent='Generating '+w+' × '+h+' PNG…';setTimeout(()=>{try{const c=document.createElement('canvas');draw(c,w,h,false);c.toBlob(blob=>{if(!blob){$('status').textContent='Export failed. Try 4K.';return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);$('result').src=exportUrl;$('result').style.display='block';$('download').href=exportUrl;$('download').download='HOLY_CAMERA_FRAME_'+w+'x'+h+'.png';$('download').style.display='inline-block';$('saveHint').style.display='block';$('status').textContent='PNG ready · '+w+' × '+h+' · '+(blob.size/1048576).toFixed(1)+' MB';},'image/png')}catch(err){$('status').textContent='Export error: '+err.message+'. Try 4K.'}},50)});
 $('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'800',iris:'T4.0',wb:'5600K',codec:'Log3G10',format:'R3D',cam:'RED',rec:'on',recLabel:'REC',centerMark:'off',aspectRatio:'custom',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'15',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
 const cameraProfiles={
