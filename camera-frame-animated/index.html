@@ -38,8 +38,8 @@
 <div><label>FRAME</label><input id="frameColor" type="color" value="#f4f4f4"></div><div><label>REC DOT</label><input id="recColor" type="color" value="#ff2020"></div><div><label>CENTER MARK</label><select id="centerMark"><option value="off">OFF</option><option value="dot">DOT</option><option value="cross">CROSS</option></select></div>
 </div>
 <div style="margin-top:12px"><label>Typography scale</label><div class="range"><input id="scale" type="range" min=".65" max="1.5" step=".01" value="1"><output id="scaleOut">1.00×</output></div></div>
-<div style="margin-top:10px"><label>Frame thickness</label><div class="range"><input id="thickness" type="range" min="1" max="20" step=".5" value="3"><output id="thickOut">3 px</output></div></div>
-<div style="margin-top:12px"><label>REC indicator size</label><div class="range"><input id="recSize" type="range" min="6" max="26" step="1" value="15"><output id="recSizeOut">15 px</output></div></div>
+<div style="margin-top:10px"><label>Frame thickness</label><div class="range"><input id="thickness" type="range" min="1" max="20" step=".5" value="10"><output id="thickOut">10 px</output></div></div>
+<div style="margin-top:12px"><label>REC indicator size</label><div class="range"><input id="recSize" type="range" min="6" max="26" step="1" value="20"><output id="recSizeOut">20 px</output></div></div>
 </div>
 <div class="group"><h2>LAYOUT</h2><div class="grid">
 <div><label>Top band</label><div class="range"><input id="top" type="range" min="6" max="18" value="11"><output id="topOut">11%</output></div></div>
@@ -169,7 +169,7 @@ async function exportAnimatedMov(){
 }
 $('exportMov').addEventListener('click',exportAnimatedMov);
 $('export').addEventListener('click',()=>{const [w,h]=$('resolution').value.split('x').map(Number);$('status').textContent='Generating '+w+' × '+h+' PNG…';setTimeout(()=>{try{const c=document.createElement('canvas');draw(c,w,h,false);c.toBlob(blob=>{if(!blob){$('status').textContent='Export failed. Try 4K.';return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);$('result').src=exportUrl;$('result').style.display='block';$('download').href=exportUrl;$('download').download='HOLY_CAMERA_FRAME_'+w+'x'+h+'.png';$('download').style.display='inline-block';$('saveHint').style.display='block';$('status').textContent='PNG ready · '+w+' × '+h+' · '+(blob.size/1048576).toFixed(1)+' MB';},'image/png')}catch(err){$('status').textContent='Export error: '+err.message+'. Try 4K.'}},50)});
-$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'800',iris:'T4.0',wb:'5600K',codec:'Log3G10',format:'R3D',cam:'RED',rec:'on',recLabel:'REC',centerMark:'off',aspectRatio:'custom',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'15',scale:'1',thickness:'3',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
+$('reset').addEventListener('click',()=>{const d={fps:'24',shutter:'180°',iso:'800',iris:'T4.0',wb:'5600K',codec:'Log3G10',format:'R3D',cam:'RED',rec:'on',recLabel:'REC',centerMark:'off',aspectRatio:'custom',font:'Arial, sans-serif',weight:'400',textColor:'#f4f4f4',labelColor:'#a6a6a6',frameColor:'#f4f4f4',recColor:'#ff2020',recSize:'20',scale:'1',thickness:'10',top:'11',bottom:'11',side:'7.3',height:'68.5'};Object.entries(d).forEach(([k,v])=>$(k).value=v);refresh();$('status').textContent='Default settings restored.'});
 const cameraProfiles={
 red:{cam:'RED',codec:'Log3G10',format:'R3D'},
 arri:{cam:'ARRI ALEXA 35',codec:'LogC4',format:'ARRIRAW'},
